@@ -23,7 +23,23 @@ const MOCK_PRODUCTS = [
   { id: 12, title: '仙女网纱半身裙夏季新款高腰显瘦长裙', price: 138, platform: 'kuaishou', sales: 7650, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tulle%20skirt%20fairy%20style%20elegant%20summer&image_size=portrait_4_3', desc: '网纱设计，仙气飘飘，梦幻甜美', url: 'https://www.kuaishou.com/goods/detail/6987654332' },
   { id: 13, title: '轻奢真皮手提包女新款时尚百搭单肩包', price: 399, platform: 'weipinhui', sales: 3420, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=leather%20handbag%20luxury%20fashion%20elegant&image_size=portrait_4_3', desc: '真皮材质，精致工艺，时尚百搭', url: 'https://detail.vip.com/detail-1723155623.html' },
   { id: 14, title: '简约百搭链条包女夏季新款斜挎小方包', price: 159, platform: 'taobao', sales: 12340, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chain%20shoulder%20bag%20minimalist%20fashion&image_size=portrait_4_3', desc: '简约设计，链条装饰，精致小巧', url: 'https://item.taobao.com/item.htm?id=6987654334' },
-  { id: 15, title: '复古珍珠项链女气质锁骨链简约百搭饰品', price: 69, platform: 'tmall', sales: 18760, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pearl%20necklace%20vintage%20elegant%20jewelry&image_size=portrait_4_3', desc: '珍珠设计，优雅气质，百搭饰品', url: 'https://detail.tmall.com/item.htm?id=6987654335' }
+  { id: 15, title: '复古珍珠项链女气质锁骨链简约百搭饰品', price: 69, platform: 'tmall', sales: 18760, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pearl%20necklace%20vintage%20elegant%20jewelry&image_size=portrait_4_3', desc: '珍珠设计，优雅气质，百搭饰品', url: 'https://detail.tmall.com/item.htm?id=6987654335' },
+  // ===== 扩展品类：电子/家居/美妆/食品 =====
+  { id: 16, title: '苹果iPhone 16 Pro Max 256GB 原色钛金属', price: 8999, platform: 'jd', sales: 85600, image: '', desc: 'A18 Pro芯片，4800万像素三摄，钛金属设计', url: 'https://item.jd.com/100000123460.html' },
+  { id: 17, title: '华为MatePad Pro 13.2英寸平板电脑', price: 4299, platform: 'tmall', sales: 42300, image: '', desc: 'OLED柔性屏，星闪连接，天生会画', url: 'https://detail.tmall.com/item.htm?id=6987654336' },
+  { id: 18, title: '联想小新Pro 16 2024轻薄本笔记本电脑', price: 5299, platform: 'jd', sales: 31200, image: '', desc: '锐龙7-8845H，2.5K高刷屏，轻薄长续航', url: 'https://item.jd.com/100000123461.html' },
+  { id: 19, title: '索尼WH-1000XM5无线降噪耳机', price: 1999, platform: 'taobao', sales: 68700, image: '', desc: '旗舰级降噪，30小时续航，佩戴舒适', url: 'https://item.taobao.com/item.htm?id=6987654337' },
+  { id: 20, title: '小米14 Ultra 徕卡光学旗舰手机', price: 5999, platform: 'pdd', sales: 94500, image: '', desc: '骁龙8Gen3，徕卡光学Summilux镜头', url: 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820939' },
+  { id: 21, title: '戴森V15 Detect无绳吸尘器', price: 4290, platform: 'jd', sales: 27600, image: '', desc: '激光探测技术，410AW强劲吸力，整机HEPA过滤', url: 'https://item.jd.com/100000123462.html' },
+  { id: 22, title: '苏泊尔球釜电饭煲4L智能预约', price: 399, platform: 'taobao', sales: 158000, image: '', desc: '球釜内胆，IH电磁加热，24小时智能预约', url: 'https://item.taobao.com/item.htm?id=6987654338' },
+  { id: 23, title: '兰蔻小黑瓶精华液100ml面部精华', price: 1080, platform: 'tmall', sales: 234000, image: '', desc: '第二代小黑瓶，微生态科技，修护肌肤屏障', url: 'https://detail.tmall.com/item.htm?id=6987654339' },
+  { id: 24, title: 'SK-II神仙水230ml护肤精华露', price: 1370, platform: 'weipinhui', sales: 189000, image: '', desc: '90%以上PITERA精华，调节水油平衡', url: 'https://detail.vip.com/detail-1723155624.html' },
+  { id: 25, title: '三只松鼠坚果大礼包10袋装零食', price: 69, platform: 'pdd', sales: 520000, image: '', desc: '每日坚果混合装，新鲜烘焙，独立小包装', url: 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820940' },
+  { id: 26, title: '飞利浦电动牙刷HX9352钻石亮白', price: 499, platform: 'jd', sales: 97800, image: '', desc: '声波震动技术，5种清洁模式，智能计时', url: 'https://item.jd.com/100000123463.html' },
+  { id: 27, title: '九阳破壁机L18-P510家用多功能豆浆机', price: 299, platform: 'taobao', sales: 213000, image: '', desc: '破壁免滤，冷热双用，12小时预约', url: 'https://item.taobao.com/item.htm?id=6987654340' },
+  { id: 28, title: 'Nike Air Force 1小白鞋百搭经典板鞋', price: 799, platform: 'douyin', sales: 45600, image: '', desc: '经典AF1，百搭白色，舒适耐穿', url: 'https://v.douyin.com/iU8X7fZ/' },
+  { id: 29, title: '海蓝之谜修护精粹水150ml保湿补水', price: 880, platform: 'xiaohongshu', sales: 124000, image: '', desc: '奇迹活肤精萃，深层修护，焕亮肌肤', url: 'https://www.xiaohongshu.com/item/6987654341' },
+  { id: 30, title: '苹果AirPods Pro 2无线主动降噪耳机', price: 1399, platform: '1688', sales: 34500, image: '', desc: 'H2芯片，自适应降噪，USB-C充电', url: 'https://detail.1688.com/offer/6987654341.html' },
 ];
 
 const HOT_RANKING = [
@@ -124,8 +140,6 @@ class App {
   }
 
   init() {
-    this.renderTags();
-    this.renderSearchHistory();
     this.applySettings();
     this.bindEvents();
     this.renderRanking();
@@ -270,7 +284,7 @@ class App {
     });
     const placeholder = translations['search_placeholder'];
     if (placeholder) {
-      document.getElementById('searchInput').placeholder = placeholder;
+      document.getElementById('resultsSearchInput').placeholder = placeholder;
     }
     const feedbackPlaceholder = translations['feedback_placeholder'];
     if (feedbackPlaceholder) {
@@ -303,32 +317,19 @@ class App {
       });
     }
 
-    document.getElementById('searchBtn').addEventListener('click', () => this.performSearch());
-    document.getElementById('searchBtn').addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      this.performSearch();
+    // 首页"搜索产品比价"按钮 → 直接打开搜索页
+    document.getElementById('btnStartCompare').addEventListener('click', () => {
+      this.navigate('results');
+      setTimeout(() => document.getElementById('resultsSearchInput')?.focus(), 300);
     });
-    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+
+    // Results page search bar
+    document.getElementById('resultsSearchBtn').addEventListener('click', () => this.performSearch());
+    document.getElementById('resultsSearchInput').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') this.performSearch();
     });
 
     this.addSafeListener('btnBack', 'click', () => this.navigate('home'));
-    this.addSafeListener('btnBackDetail', 'click', () => this.navigate('results'));
-
-    document.querySelectorAll('.platform-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        const platform = e.currentTarget.dataset.platform;
-        this.searchByPlatform(platform);
-      });
-    });
-
-    document.getElementById('searchTags').addEventListener('click', (e) => {
-      const tag = e.target.closest('.tag');
-      if (tag) {
-        document.getElementById('searchInput').value = tag.textContent;
-        this.performSearch();
-      }
-    });
 
     document.querySelectorAll('.lang-option').forEach(opt => {
       opt.addEventListener('click', (e) => {
@@ -596,6 +597,9 @@ class App {
     if (page === 'favorites') {
       this.renderFavorites();
     }
+    if (page === 'results') {
+      this.renderPlatformFilterBar();
+    }
   }
 
   showLoading() {
@@ -646,7 +650,7 @@ class App {
       tag.addEventListener('click', (e) => {
         if (e.target.classList.contains('remove-icon')) return;
         const keyword = tag.dataset.keyword;
-        document.getElementById('searchInput').value = keyword;
+        document.getElementById('resultsSearchInput').value = keyword;
         this.performSearch();
       });
     });
@@ -748,19 +752,12 @@ class App {
 
   async performSearch() {
     try {
-      const searchInput = document.getElementById('searchInput');
-      if (!searchInput) {
-        console.error('Search input element not found');
-        return;
-      }
-      const keyword = searchInput.value.trim();
+      const input = document.getElementById('resultsSearchInput');
+      if (!input) return;
+      const keyword = input.value.trim();
       if (!keyword) {
         this.showToast(I18N[this.state.lang].enter_keyword);
         return;
-      }
-
-      if (!this.state.incognitoMode) {
-        this.addToHistory(keyword);
       }
 
       this.currentSearch = keyword;
@@ -768,9 +765,9 @@ class App {
         this.selectedPlatforms = [...Object.keys(PlatformSearchUrls)];
       }
       this.navigate('results');
-      
+
       const apiResults = await this.fetchSearchResults(keyword);
-      
+
       if (apiResults.length > 0) {
         this.renderResults(keyword, null, apiResults);
       } else {
@@ -782,23 +779,9 @@ class App {
     }
   }
 
-  searchByPlatform(platform) {
-    this.navigate('results');
-    this.renderResults(this.currentSearch, platform);
-  }
-
-  addToHistory(keyword) {
-    this.state.searchHistory = this.state.searchHistory.filter(h => h !== keyword);
-    this.state.searchHistory.unshift(keyword);
-    if (this.state.searchHistory.length > 10) {
-      this.state.searchHistory.pop();
-    }
-    this.setStorage('searchHistory', JSON.stringify(this.state.searchHistory));
-    this.renderSearchHistory();
-  }
-
   renderResults(keyword, filterPlatform = null, apiResults = null) {
     let results = apiResults && apiResults.length > 0 ? [...apiResults] : [...MOCK_PRODUCTS];
+    const trans = I18N[this.state.lang];
 
     if (keyword) {
       results = results.filter(p => p.title.includes(keyword) || p.desc.includes(keyword));
@@ -809,61 +792,66 @@ class App {
       results = results.filter(p => platformsToFilter.includes(p.platform));
     }
 
-    results = results.filter(p => {
-      if (this.state.priceMin && p.price < this.state.priceMin) return false;
-      if (this.state.priceMax && p.price > this.state.priceMax) return false;
-      return true;
-    });
-
-    results.sort((a, b) => {
-      switch (this.state.defaultSort) {
-        case 'price_asc': return a.price - b.price;
-        case 'price_desc': return b.price - a.price;
-        case 'sales': return b.sales - a.sales;
-        default: return 0;
-      }
+    // 按平台分组
+    const grouped = {};
+    results.forEach(p => {
+      if (!grouped[p.platform]) grouped[p.platform] = [];
+      grouped[p.platform].push(p);
     });
 
     this.currentResults = results;
-
-    const countEl = document.getElementById('resultsCount');
-    const trans = I18N[this.state.lang];
-    if (countEl) {
-      countEl.textContent = `${trans.total} ${results.length} ${trans.items}`;
-    }
-
-    this.renderPriceSummary(results);
-
     this.renderPlatformFilterBar();
 
     const container = document.getElementById('resultsContainer');
     if (!container) return;
-    
-    let platformsHtml = `
-      <div style="margin-top:24px">
-        <div style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:12px">${trans.search_on_platforms || '去各平台搜索'}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-    `;
-    
-    Object.keys(PlatformSearchUrls).forEach(platform => {
-      const platformName = this.getPlatformName(platform);
-      platformsHtml += `
-        <button class="platform-search-btn" data-platform="${platform}" style="padding:8px 16px;border:none;border-radius:20px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.06);font-size:0.85rem;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px">
-          <img src="${PlatformIcons[platform]}" style="width:20px;height:20px;border-radius:6px">
-          ${platformName}
-        </button>
-      `;
-    });
-    
-    platformsHtml += `</div></div>`;
 
     if (results.length === 0) {
-      container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text3)">${trans.no_results}</div>` + platformsHtml;
+      container.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text3);font-size:1.1rem">${trans.no_results}</div>`;
       return;
     }
 
-    container.innerHTML = results.map(product => this.createProductCard(product)).join('') + platformsHtml;
+    // 每个选中的平台生成一个结果窗口
+    let html = '';
+    platformsToFilter.forEach(platform => {
+      const platformResults = grouped[platform];
+      if (!platformResults || platformResults.length === 0) return;
 
+      const platformName = this.getPlatformName(platform);
+      const icon = PlatformIcons[platform] || '';
+
+      html += `
+        <div style="margin-bottom:24px;background:rgba(255,255,255,0.02);border-radius:20px;border:1.5px solid rgba(255,255,255,0.04);overflow:hidden;backdrop-filter:blur(15px)">
+          <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01)">
+            ${icon ? `<img src="${icon}" style="width:28px;height:28px;border-radius:8px">` : ''}
+            <span style="font-size:1.05rem;font-weight:600;color:var(--text)">${platformName}</span>
+            <span style="font-size:0.8rem;color:var(--text-dim);margin-left:auto">${platformResults.length}件</span>
+          </div>
+          <div style="padding:16px 20px">`;
+
+      platformResults.forEach(product => {
+        html += `
+          <div class="product-card" data-id="${product.id}" style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:background 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background=''">
+            <div style="width:60px;height:60px;border-radius:14px;background:rgba(255,255,255,0.03);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem">📦</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:0.92rem;color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${this.escapeHtml(product.title)}</div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
+                <span style="font-size:1.3rem;font-weight:700;color:var(--primary-light)">¥${product.price}</span>
+                <span style="font-size:0.78rem;color:var(--text-dim)">${this.formatNumber(product.sales)}人付款</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${this.escapeHtml(product.url)}</div>
+            </div>
+            <button class="open-app-btn" data-product-id="${product.id}" style="padding:8px 16px;border:none;border-radius:12px;background:var(--primary-grad);color:#fff;font-size:0.8rem;cursor:pointer;white-space:nowrap;flex-shrink:0;font-weight:500">打开APP</button>
+          </div>`;
+      });
+
+      html += `
+          </div>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+
+    // 绑定卡片点击→详情
     container.querySelectorAll('.product-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (e.target.classList.contains('open-app-btn')) return;
@@ -872,43 +860,19 @@ class App {
       });
     });
 
+    // 打开APP按钮
     container.querySelectorAll('.open-app-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const id = parseInt(btn.dataset.productId);
         const product = this.findProduct(id);
-        if (product) {
-          this.openPlatformApp(product);
-        }
-      });
-    });
-
-    container.querySelectorAll('.copy-link-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const id = parseInt(btn.dataset.productId);
-        const product = this.findProduct(id);
-        if (product && product.url) {
-          navigator.clipboard.writeText(product.url).then(() => {
-            this.showToast(I18N[this.state.lang].link_copied || '链接已复制');
-          }).catch(() => {
-            this.showToast(I18N[this.state.lang].copy_failed || '复制失败');
-          });
-        }
-      });
-    });
-
-    container.querySelectorAll('.platform-search-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const platform = btn.dataset.platform;
-        this.searchOnPlatform(platform, keyword);
+        if (product) this.openPlatformApp(product);
       });
     });
   }
 
   renderPlatformFilterBar() {
-    const bar = document.getElementById('platformFilterBar');
+    const bar = document.getElementById('resultsPlatformFilter');
     if (!bar) return;
     
     const allPlatforms = Object.keys(PlatformSearchUrls);
@@ -916,26 +880,24 @@ class App {
     const trans = I18N[this.state.lang];
 
     let html = `
-      <div style="padding: 12px 16px; background: var(--card); margin: 0 16px 16px; border-radius: 12px;">
-        <div style="font-size: 0.85rem; color: var(--text3); margin-bottom: 8px;">${trans.select_platform || '选择平台'}</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <button class="platform-filter-btn ${isAllSelected ? 'active' : ''}" data-platform="all" style="padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: ${isAllSelected ? 'var(--primary-grad)' : 'transparent'}; color: ${isAllSelected ? '#fff' : 'var(--text2)'}; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;">
-            ${trans.all || '全部'}
-          </button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+        <button class="platform-filter-btn ${isAllSelected ? 'active' : ''}" data-platform="all" style="padding:6px 16px;border:1.5px solid rgba(255,255,255,0.04);border-radius:20px;background:${isAllSelected ? 'linear-gradient(135deg,#ff477e,#ff6b9d)' : 'rgba(255,255,255,0.02)'};color:${isAllSelected ? '#fff' : 'rgba(255,255,255,0.7)'};font-size:0.82rem;cursor:pointer;transition:all 0.2s">
+          ${trans.all || '全部'}
+        </button>
     `;
 
     allPlatforms.forEach(platform => {
       const isSelected = this.selectedPlatforms.includes(platform);
       const platformName = this.getPlatformName(platform);
       html += `
-        <button class="platform-filter-btn ${isSelected ? 'active' : ''}" data-platform="${platform}" style="padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: ${isSelected ? 'var(--primary-grad)' : 'transparent'}; color: ${isSelected ? '#fff' : 'var(--text2)'}; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px;">
-          <img src="${PlatformIcons[platform]}" style="width: 16px; height: 16px; border-radius: 4px;">
+        <button class="platform-filter-btn ${isSelected ? 'active' : ''}" data-platform="${platform}" style="padding:6px 16px;border:1.5px solid rgba(255,255,255,0.04);border-radius:20px;background:${isSelected ? 'linear-gradient(135deg,#ff477e,#ff6b9d)' : 'rgba(255,255,255,0.02)'};color:${isSelected ? '#fff' : 'rgba(255,255,255,0.7)'};font-size:0.82rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px">
+          <img src="${PlatformIcons[platform]}" style="width:18px;height:18px;border-radius:4px">
           ${platformName}
         </button>
       `;
     });
 
-    html += `</div></div>`;
+    html += `</div>`;
     bar.innerHTML = html;
 
     bar.querySelectorAll('.platform-filter-btn').forEach(btn => {
@@ -982,21 +944,23 @@ class App {
 
     const trans = I18N[this.state.lang];
     summaryEl.innerHTML = `
-      <div class="summary-item">
-        <div class="summary-value">¥${avgPrice}</div>
-        <div class="summary-label">${trans.avg_price}</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-value">¥${minPrice}</div>
-        <div class="summary-label">${trans.lowest_price}</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-value">¥${maxPrice}</div>
-        <div class="summary-label">${trans.highest_price}</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-value">${this.formatNumber(totalSales)}</div>
-        <div class="summary-label">${trans.sales_volume}</div>
+      <div class="price-summary">
+        <div class="summary-item">
+          <div class="summary-value">¥${avgPrice}</div>
+          <div class="summary-label">${trans.avg_price}</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value">¥${minPrice}</div>
+          <div class="summary-label">${trans.lowest_price}</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value">¥${maxPrice}</div>
+          <div class="summary-label">${trans.highest_price}</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value">${this.formatNumber(totalSales)}</div>
+          <div class="summary-label">${trans.sales_volume}</div>
+        </div>
       </div>
     `;
   }
@@ -1021,7 +985,7 @@ class App {
     return `
       <div class="product-card" data-id="${product.id}">
         <div class="product-header">
-          <img src="${this.escapeHtml(icon)}" alt="${this.escapeHtml(product.platform)}" loading="lazy" onerror="this.style.display='none'"/></div>
+          <div class="product-platform"><img src="${this.escapeHtml(icon)}" alt="${this.escapeHtml(product.platform)}" loading="lazy" onerror="this.style.display='none'"/></div>
           <div class="product-title">${this.escapeHtml(product.title)}</div>
         </div>
         <div class="product-footer">
@@ -1195,7 +1159,7 @@ class App {
     container.querySelectorAll('.ranking-item').forEach(card => {
       card.addEventListener('click', () => {
         const title = card.querySelector('.ranking-title').textContent;
-        document.getElementById('searchInput').value = title;
+        document.getElementById('resultsSearchInput').value = title;
         this.performSearch();
       });
     });

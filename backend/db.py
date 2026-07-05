@@ -489,7 +489,23 @@ class Database:
             ('仙女网纱半身裙夏季新款高腰显瘦长裙', '网纱设计，仙气飘飘，梦幻甜美', 138, 7650, 'kuaishou', 'https://www.kuaishou.com/goods/detail/6987654332', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tulle%20skirt%20fairy%20style%20elegant%20summer&image_size=portrait_4_3'),
             ('轻奢真皮手提包女新款时尚百搭单肩包', '真皮材质，精致工艺，时尚百搭', 399, 3420, 'weipinhui', 'https://detail.vip.com/detail-1723155623.html', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=leather%20handbag%20luxury%20fashion%20elegant&image_size=portrait_4_3'),
             ('简约百搭链条包女夏季新款斜挎小方包', '简约设计，链条装饰，精致小巧', 159, 12340, 'taobao', 'https://item.taobao.com/item.htm?id=6987654334', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chain%20shoulder%20bag%20minimalist%20fashion&image_size=portrait_4_3'),
-            ('复古珍珠项链女气质锁骨链简约百搭饰品', '珍珠设计，优雅气质，百搭饰品', 69, 18760, 'tmall', 'https://detail.tmall.com/item.htm?id=6987654335', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pearl%20necklace%20vintage%20elegant%20jewelry&image_size=portrait_4_3')
+            ('复古珍珠项链女气质锁骨链简约百搭饰品', '珍珠设计，优雅气质，百搭饰品', 69, 18760, 'tmall', 'https://detail.tmall.com/item.htm?id=6987654335', ''),
+            # ===== 扩展品类：电子/家居/美妆/食品 =====
+            ('苹果iPhone 16 Pro Max 256GB 原色钛金属', 'A18 Pro芯片，4800万像素三摄，钛金属设计', 8999, 85600, 'jd', 'https://item.jd.com/100000123460.html', ''),
+            ('华为MatePad Pro 13.2英寸平板电脑', 'OLED柔性屏，星闪连接，天生会画', 4299, 42300, 'tmall', 'https://detail.tmall.com/item.htm?id=6987654336', ''),
+            ('联想小新Pro 16 2024轻薄本笔记本电脑', '锐龙7-8845H，2.5K高刷屏，轻薄长续航', 5299, 31200, 'jd', 'https://item.jd.com/100000123461.html', ''),
+            ('索尼WH-1000XM5无线降噪耳机', '旗舰级降噪，30小时续航，佩戴舒适', 1999, 68700, 'taobao', 'https://item.taobao.com/item.htm?id=6987654337', ''),
+            ('小米14 Ultra 徕卡光学旗舰手机', '骁龙8Gen3，徕卡光学Summilux镜头', 5999, 94500, 'pdd', 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820939', ''),
+            ('戴森V15 Detect无绳吸尘器', '激光探测技术，410AW强劲吸力，整机HEPA过滤', 4290, 27600, 'jd', 'https://item.jd.com/100000123462.html', ''),
+            ('苏泊尔球釜电饭煲4L智能预约', '球釜内胆，IH电磁加热，24小时智能预约', 399, 158000, 'taobao', 'https://item.taobao.com/item.htm?id=6987654338', ''),
+            ('兰蔻小黑瓶精华液100ml面部精华', '第二代小黑瓶，微生态科技，修护肌肤屏障', 1080, 234000, 'tmall', 'https://detail.tmall.com/item.htm?id=6987654339', ''),
+            ('SK-II神仙水230ml护肤精华露', '90%以上PITERA精华，调节水油平衡', 1370, 189000, 'weipinhui', 'https://detail.vip.com/detail-1723155624.html', ''),
+            ('三只松鼠坚果大礼包10袋装零食', '每日坚果混合装，新鲜烘焙，独立小包装', 69, 520000, 'pdd', 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820940', ''),
+            ('飞利浦电动牙刷HX9352钻石亮白', '声波震动技术，5种清洁模式，智能计时', 499, 97800, 'jd', 'https://item.jd.com/100000123463.html', ''),
+            ('九阳破壁机L18-P510家用多功能豆浆机', '破壁免滤，冷热双用，12小时预约', 299, 213000, 'taobao', 'https://item.taobao.com/item.htm?id=6987654340', ''),
+            ('Nike Air Force 1小白鞋百搭经典板鞋', '经典AF1，百搭白色，舒适耐穿', 799, 45600, 'douyin', 'https://v.douyin.com/iU8X7fZ/', ''),
+            ('海蓝之谜修护精粹水150ml保湿补水', '奇迹活肤精萃，深层修护，焕亮肌肤', 880, 124000, 'xiaohongshu', 'https://www.xiaohongshu.com/item/6987654341', ''),
+            ('苹果AirPods Pro 2无线主动降噪耳机', 'H2芯片，自适应降噪，USB-C充电', 1399, 34500, '1688', 'https://detail.1688.com/offer/6987654341.html', ''),
         ]
         
         for p in mock_products:

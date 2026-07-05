@@ -1281,58 +1281,26 @@
 
 <div id="app">
   <section class="page active" id="page-home">
-    <div class="search-hero">
-      <div class="logo-container">
-        <div class="main-logo" id="mainLogo">闺</div>
-        <h1>闺中比价</h1>
-      </div>
-      <p data-i18n="app_desc">寻好物，比实惠，雅致生活</p>
-    </div>
-    <div class="search-box">
-      <div class="search-input-wrapper">
-        <input type="text" id="searchInput" data-i18n="search_placeholder" placeholder="输入商品关键词…">
-        <button class="search-btn" id="searchBtn"><svg viewBox="0 0 24 24"><use href="#icon-search"/></svg></button>
-      </div>
-    </div>
-    <div class="registration-section hidden-section" id="registrationSection">
-      <div class="reg-header">
-        <h3 data-i18n="register_title">用户注册</h3>
-        <button class="reg-close" id="regCloseBtn" data-i18n="close">×</button>
-      </div>
-      <div class="reg-form">
-        <div class="reg-input-group">
-          <div class="reg-input-prefix">+86</div>
-          <input type="tel" id="regPhone" maxlength="11" data-i18n="phone_placeholder" placeholder="请输入手机号">
-        </div>
-        <div class="reg-input-group">
-          <input type="text" id="regCode" maxlength="6" data-i18n="code_placeholder" placeholder="请输入验证码">
-          <button class="reg-send-code" id="regSendCode" data-i18n="send_code">发送验证码</button>
-        </div>
-        <button class="reg-submit" id="regSubmit" data-i18n="register">立即注册</button>
-        <p class="reg-agreement" data-i18n="agreement_text">注册即表示同意</p>
-      </div>
-    </div>
-    <div class="search-tags" id="searchTags"></div>
-    <div id="searchHistorySection"></div>
-    <div class="section-title" data-i18n="quick_search">快捷搜索平台</div>
-    <div class="platforms-grid" id="platformGrid">
-      <div class="platform-card" data-platform="taobao"><div class="platform-icon"><img src="assets/icons/taobao.svg" alt="淘宝"/></div><div class="platform-name" data-i18n="taobao">淘宝</div><div class="platform-desc" data-i18n="taobao_desc">全网好物</div></div>
-      <div class="platform-card" data-platform="jd"><div class="platform-icon"><img src="assets/icons/jd.svg" alt="京东"/></div><div class="platform-name" data-i18n="jd">京东</div><div class="platform-desc" data-i18n="jd_desc">正品保障</div></div>
-      <div class="platform-card" data-platform="pdd"><div class="platform-icon"><img src="assets/icons/pdd.svg" alt="拼多多"/></div><div class="platform-name" data-i18n="pdd">拼多多</div><div class="platform-desc" data-i18n="pdd_desc">超值拼团</div></div>
-      <div class="platform-card" data-platform="tmall"><div class="platform-icon"><img src="assets/icons/tmall.svg" alt="天猫"/></div><div class="platform-name" data-i18n="tmall">天猫</div><div class="platform-desc" data-i18n="tmall_desc">品牌旗舰</div></div>
-      <div class="platform-card" data-platform="1688"><div class="platform-icon"><img src="assets/icons/1688.svg" alt="1688"/></div><div class="platform-name" data-i18n="1688">1688</div><div class="platform-desc" data-i18n="1688_desc">源头工厂</div></div>
-      <div class="platform-card" data-platform="douyin"><div class="platform-icon"><img src="assets/icons/tiktok.svg" alt="抖音"/></div><div class="platform-name" data-i18n="douyin">抖音</div><div class="platform-desc" data-i18n="douyin_desc">直播好物</div></div>
-      <div class="platform-card" data-platform="xiaohongshu"><div class="platform-icon"><img src="assets/icons/xiaohongshu.svg" alt="小红书"/></div><div class="platform-name" data-i18n="xiaohongshu">小红书</div><div class="platform-desc" data-i18n="xiaohongshu_desc">种草必买</div></div>
-      <div class="platform-card" data-platform="kuaishou"><div class="platform-icon"><img src="assets/icons/kuaishou.svg" alt="快手"/></div><div class="platform-name" data-i18n="kuaishou">快手</div><div class="platform-desc" data-i18n="kuaishou_desc">老铁推荐</div></div>
-      <div class="platform-card" data-platform="weipinhui"><div class="platform-icon"><img src="assets/icons/vipshop.svg" alt="唯品会"/></div><div class="platform-name" data-i18n="weipinhui">唯品会</div><div class="platform-desc" data-i18n="weipinhui_desc">品牌特卖</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;padding:40px 24px;text-align:center">
+      <div style="width:100px;height:100px;border-radius:36px;background:linear-gradient(135deg,#ff477e,#ff6b9d,#ec4899,#c71649);display:flex;align-items:center;justify-content:center;font-family:'Ma Shan Zheng',cursive;font-size:48px;color:#fff;margin-bottom:24px;box-shadow:0 0 80px rgba(255,71,126,0.5),0 20px 60px rgba(255,71,126,0.3)">闺</div>
+      <h1 style="font-family:'Ma Shan Zheng',cursive;font-size:3.2rem;letter-spacing:12px;margin:0 0 12px;background:linear-gradient(135deg,#fff,#ffd1dc,#ff8fab);-webkit-background-clip:text;-webkit-text-fill-color:transparent">闺中比价</h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:1.1rem;letter-spacing:4px;margin:0 0 40px;font-weight:300" data-i18n="app_desc">寻好物，比实惠，雅致生活</p>
+      <button id="btnStartCompare" style="padding:18px 56px;border:none;border-radius:50px;background:linear-gradient(135deg,#ff477e,#ff6b9d);color:#fff;font-size:1.2rem;font-weight:600;cursor:pointer;box-shadow:0 12px 40px rgba(255,71,126,0.5);transition:all 0.3s;display:flex;align-items:center;gap:12px;letter-spacing:2px" onmouseover="this.style.transform='translateY(-4px) scale(1.04)';this.style.boxShadow='0 20px 60px rgba(255,71,126,0.6)'" onmouseout="this.style.transform='';this.style.boxShadow='0 12px 40px rgba(255,71,126,0.5)'">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2.5" fill="none"/><line x1="21" y1="21" x2="16" y2="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        搜索产品比价
+      </button>
     </div>
   </section>
 
   <section class="page" id="page-results">
-    <div class="results-header"><button class="back-btn" id="btnBack"><svg viewBox="0 0 24 24"><use href="#icon-back"/></svg></button><h2 data-i18n="search_results">搜索结果</h2><span id="resultsCount">0</span></div>
-    <div id="priceSummary"></div>
-    <div id="platformFilterBar"></div>
-    <div id="resultsContainer"></div>
+    <div id="resultsSearchBox" style="padding:20px 20px 8px">
+      <div class="search-input-wrapper" style="max-width:700px;margin:0 auto;position:relative">
+        <input type="text" id="resultsSearchInput" data-i18n="search_placeholder" placeholder="输入商品关键词…" style="height:72px;padding:0 100px 0 24px;width:100%;border:none;border-radius:50px;background:rgba(255,255,255,0.02);border:2px solid rgba(255,255,255,0.04);font-size:1.1rem;color:#fff;outline:none;font-family:inherit;letter-spacing:2px">
+        <button id="resultsSearchBtn" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:60px;height:60px;border:none;border-radius:28px;background:linear-gradient(135deg,#ff477e,#ff6b9d);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-search"/></svg></button>
+      </div>
+    </div>
+    <div id="resultsPlatformFilter" style="padding:0 20px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+    <div id="resultsContainer" style="padding:0 20px 20px"></div>
   </section>
 
   <section class="page" id="page-ranking">
