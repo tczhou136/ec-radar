@@ -1,0 +1,67 @@
+{
+  "appId": "com.guizhong.bijia",
+  "appName": "闺中比价",
+  "webDir": "frontend",
+  "android": {
+    "allowMixedContent": true,
+    "minSdkVersion": 22,
+    "targetSdkVersion": 34,
+    "packageName": "com.guizhong.bijia",
+    "intentFilters": [
+      {
+        "action": "VIEW",
+        "data": {
+          "scheme": "bijia",
+          "host": "*"
+        },
+        "category": ["DEFAULT", "BROWSABLE"]
+      }
+    ]
+  },
+  "ios": {
+    "bundleId": "com.guizhong.bijia",
+    "minimumVersion": "13.0",
+    "urlScheme": "bijia"
+  },
+  "server": {
+    "allowNavigation": [
+      "*.taobao.com",
+      "*.tmall.com",
+      "*.jd.com",
+      "*.yangkeduo.com",
+      "*.1688.com",
+      "*.douyin.com",
+      "*.xiaohongshu.com",
+      "*.kuaishou.com",
+      "*.vip.com",
+      "trae-api-cn.mchost.guru",
+      "localhost:*"
+    ],
+    "cleartext": true
+  },
+  "plugins": {
+    "App": {
+      "urlAllowlist": [
+        "taobao://*",
+        "tmall://*",
+        "openApp.jdMobile://*",
+        "pinduoduo://*",
+        "snssdk1128://*",
+        "xiaohongshu://*",
+        "kwai://*",
+        "vipshop://*",
+        "https://*"
+      ]
+    },
+    "Browser": {
+      "presentationStyle": "fullscreen"
+    },
+    "Share": {
+      "iosAsUIActivityViewController": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notification",
+      "iconColor": "#8b7355"
+    }
+  }
+}

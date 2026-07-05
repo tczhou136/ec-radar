@@ -1,0 +1,67 @@
+{
+  "name": "闺中比价",
+  "short_name": "闺中比价",
+  "description": "专为中国女性打造的古风比价工具",
+  "version": "2.0.0",
+  "manifest_version": 3,
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfbf7",
+  "theme_color": "#8b7355",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "assets/icons/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "淘宝搜索",
+      "short_name": "淘宝",
+      "description": "快速搜索淘宝商品",
+      "url": "/?platform=taobao",
+      "icons": [{"src": "assets/icons/logo-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "京东搜索",
+      "short_name": "京东",
+      "description": "快速搜索京东商品",
+      "url": "/?platform=jd",
+      "icons": [{"src": "assets/icons/logo-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "拼多多搜索",
+      "short_name": "拼多多",
+      "description": "快速搜索拼多多商品",
+      "url": "/?platform=pdd",
+      "icons": [{"src": "assets/icons/logo-192.png", "sizes": "192x192"}]
+    }
+  ],
+  "prefer_related_applications": true,
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "com.guizhong.bijia",
+      "url": "https://play.google.com/store/apps/details?id=com.guizhong.bijia"
+    },
+    {
+      "platform": "itunes",
+      "id": "com.guizhong.bijia",
+      "url": "https://apps.apple.com/cn/app/id000000000"
+    }
+  ]
+}

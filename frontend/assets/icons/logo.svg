@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5d4a3a"/>
+      <stop offset="50%" style="stop-color:#8b7355"/>
+      <stop offset="100%" style="stop-color:#a89078"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  
+  <rect width="128" height="128" rx="36" fill="url(#bgGrad)" filter="url(#shadow)"/>
+  
+  <g transform="translate(64, 64)">
+    <path d="M-45 -35 L-45 45" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M45 -35 L45 45" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    
+    <path d="M-45 -5 Q-25 -25 0 -5 Q25 15 45 -5" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    
+    <path d="M-35 20 Q-15 35 5 20 Q25 5 40 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

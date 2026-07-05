@@ -1,0 +1,23 @@
+{
+  "name": "闺中比价",
+  "version": "1.0.0",
+  "description": "专为中国女性打造的古风比价工具",
+  "main": "index.js",
+  "scripts": {
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "update": "npx cap update",
+    "copy": "npx cap copy"
+  },
+  "keywords": ["比价", "电商", "购物"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/browser": "^8.0.3",
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/ios": "^8.4.1"
+  }
+}

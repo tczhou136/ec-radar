@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">闺中比价</string>
+    <string name="title_activity_main">闺中比价</string>
+    <string name="package_name">com.guizhong.bijia</string>
+    <string name="custom_url_scheme">com.guizhong.bijia</string>
+</resources>
