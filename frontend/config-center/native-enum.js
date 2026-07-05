@@ -1,0 +1,4 @@
+export const ERROR_CODES = {SUCCESS:0,NETWORK_ERROR:-1,SERVER_ERROR:-2,PARAM_ERROR:-3,AUTH_ERROR:-4,NOT_INSTALLED:-10,PERMISSION_DENIED:-11,SCHEME_NOT_ALLOWED:-12,DOMAIN_NOT_ALLOWED:-13,TIMEOUT:-14,UNKNOWN_ERROR:-99};
+export const PERMISSIONS = {CAMERA:'camera',LOCATION:'location',NOTIFICATION:'notifications',STORAGE:'storage',MICROPHONE:'microphone'};
+export const PLATFORM_TYPES = {ANDROID:'android',IOS:'ios',HARMONY:'harmony',WEB:'web'};
+export const BRIDGE_METHODS = {OPEN_APP:'openApp',SEARCH:'search',SHARE:'share',GET_VERSION:'getVersion',REQUEST_PERMISSION:'requestPermission',IS_INSTALLED:'isInstalled',NOTIFY:'notify'};

@@ -621,7 +621,73 @@
     .platform-checkbox input:checked { background: var(--primary); }
 
     #resultsContainer { padding: 0 20px 20px; }
-    .product-card { 
+    .platform-group {
+      margin-bottom: 24px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius-xl);
+      border: 1.5px solid rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+    .platform-group-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.9rem;
+    }
+    .platform-group-header .platform-group-icon {
+      width: 22px; height: 22px; border-radius: 6px;
+    }
+    .platform-group-header .platform-group-name {
+      color: var(--text); font-weight: 500; flex: 1;
+    }
+    .platform-group-header .platform-group-count {
+      color: var(--text-dim); font-size: 0.8rem;
+    }
+    .product-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 20px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .product-row:hover { background: rgba(255,255,255,0.03); }
+    .product-row + .product-row { border-top: 1px solid rgba(255,255,255,0.03); }
+    .product-row-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .product-row-info { flex: 1; min-width: 0; }
+    .product-row-title {
+      font-size: 0.9rem; color: var(--text); line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .product-row-meta {
+      display: flex; align-items: center; gap: 12px; margin-top: 4px;
+    }
+    .product-row-price {
+      font-size: 1.1rem; font-weight: 600; color: var(--primary-light);
+    }
+    .product-row-sales {
+      font-size: 0.75rem; color: var(--text-dim);
+    }
+    .product-row-url {
+      font-size: 0.7rem; color: var(--text-dim); margin-top: 2px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .open-app-btn {
+      flex-shrink: 0; padding: 8px 16px; border: none; border-radius: var(--radius-full);
+      background: var(--primary-grad); color: #fff; font-size: 0.8rem;
+      cursor: pointer; font-weight: 500;
+    }
+    .platform-filter-icon {
+      width: 18px; height: 18px; border-radius: 4px; object-fit: contain; flex-shrink: 0;
+    }
+    .platform-filter-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius-full);
+      background: transparent; color: var(--text-muted); font-size: 0.8rem;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .platform-filter-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .platform-filter-btn:hover { border-color: var(--primary-light); color: var(--text); }
+    .product-card {
       background: rgba(255,255,255,0.02); border-radius: var(--radius-xl); 
       padding: 28px; margin-bottom: 24px; border: 1.5px solid rgba(255,255,255,0.04);
       cursor: pointer; transition: var(--transition);
@@ -1624,9 +1690,6 @@
       <div class="platform-select-grid">
         <label class="platform-select-item">
           <input type="checkbox" value="taobao" checked>
-          <div class="platform-select-icon">
-            <img src="assets/icons/taobao.svg" alt="淘宝">
-          </div>
           <span data-i18n="taobao">淘宝</span>
         </label>
         <label class="platform-select-item">
@@ -1638,16 +1701,10 @@
         </label>
         <label class="platform-select-item">
           <input type="checkbox" value="pdd">
-          <div class="platform-select-icon">
-            <img src="assets/icons/pdd.svg" alt="拼多多">
-          </div>
           <span data-i18n="pdd">拼多多</span>
         </label>
         <label class="platform-select-item">
           <input type="checkbox" value="tmall">
-          <div class="platform-select-icon">
-            <img src="assets/icons/tmall.svg" alt="天猫">
-          </div>
           <span data-i18n="tmall">天猫</span>
         </label>
       </div>
@@ -1655,6 +1712,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
