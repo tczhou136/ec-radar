@@ -3,7 +3,7 @@
   "appName": "闺中比价",
   "webDir": "frontend",
   "android": {
-    "allowMixedContent": true,
+    "allowMixedContent": false,
     "minSdkVersion": 22,
     "targetSdkVersion": 34,
     "packageName": "com.guizhong.bijia",
@@ -37,7 +37,7 @@
       "trae-api-cn.mchost.guru",
       "localhost:*"
     ],
-    "cleartext": true
+    "cleartext": false
   },
   "plugins": {
     "App": {

@@ -19,6 +19,7 @@
       --cinnabar: #c43a31;
       --cinnabar-hover: #a82d25;
       --cinnabar-light: rgba(196,58,49,0.08);
+      --cinnabar-active: #8c231c;
       --ink: #1a1a18;
       --ink-secondary: #4a4a46;
       --ink-muted: #8a8a84;
@@ -33,6 +34,12 @@
       --transition: 0.25s ease;
       --body-font-size: 15px;
       --font-scale: 1;
+      --font-size-scale: 1;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -45,6 +52,10 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.6;
       font-size: var(--body-font-size);
+    }
+    /* 内容区文本字体缩放（小红书模式：仅内容缩放，UI不动） */
+    .page-inner, .search-box input, .product-row, .fav-item, .detail-content {
+      font-size: calc(var(--body-font-size) * var(--font-size-scale));
     }
 
     /* ═══════ Utilities ═══════ */
@@ -152,7 +163,8 @@
       border-radius: var(--radius);
     }
     .btn-primary:hover { background: var(--cinnabar-hover); }
-    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:active { transform: scale(0.97); background: var(--cinnabar-active); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
     .btn-primary svg { width: 18px; height: 18px; stroke-width: 2; }
 
     /* ═══════ 搜索页 ═══════ */
@@ -283,6 +295,10 @@
       background: var(--cinnabar-light);
       border-color: var(--cinnabar);
       color: var(--cinnabar);
+    }
+    .platform-grid-btn:active {
+      background: var(--cinnabar-light);
+      transform: scale(0.96);
     }
     .platform-grid-btn.active .platform-filter-icon {
       filter: brightness(0) saturate(100%) invert(20%) sepia(60%) saturate(1500%) hue-rotate(350deg);
@@ -561,8 +577,12 @@
       stroke: currentColor; fill: none;
       stroke-width: 1.8;
     }
-    .bottom-nav .nav-item:hover { color: var(--ink-secondary); }
+    .bottom-nav .nav-item:hover { color: var(--ink); }
     .bottom-nav .nav-item.active { color: var(--cinnabar); }
+    .bottom-nav .nav-item.active::after {
+      content: ''; position: absolute; top: 0; left: 30%; right: 30%;
+      height: 2px; background: var(--cinnabar); border-radius: 0 0 2px 2px;
+    }
     .fav-badge {
       position: absolute; top: 2px; right: 2px;
       min-width: 16px; height: 16px; padding: 0 4px;
@@ -707,9 +727,11 @@
       <div class="settings-group">
         <div class="settings-group-title" data-i18n="font_size">字号</div>
         <div class="settings-row">
-          <span class="label font-option" data-size="small" style="cursor:pointer;font-size:12px">小</span>
-          <span class="label font-option" data-size="medium" style="cursor:pointer;font-size:14px">中</span>
-          <span class="label font-option" data-size="large" style="cursor:pointer;font-size:16px">大</span>
+          <span class="label font-option" data-size="xs" style="cursor:pointer;font-size:11px">XS</span>
+          <span class="label font-option" data-size="sm" style="cursor:pointer;font-size:12px">S</span>
+          <span class="label font-option" data-size="md" style="cursor:pointer;font-size:14px">M</span>
+          <span class="label font-option" data-size="lg" style="cursor:pointer;font-size:16px">L</span>
+          <span class="label font-option" data-size="xl" style="cursor:pointer;font-size:18px">XL</span>
         </div>
       </div>
 

@@ -153,8 +153,10 @@ class App {
   }
 
   applyFontSize() {
-    const sizes = { sm: '0.85', md: '1', lg: '1.15' };
-    document.body.style.zoom = sizes[this.state.fontSize];
+    const levels = ['xs','sm','md','lg','xl'];
+    document.body.className = document.body.className.replace(/font-\w+/g,'').trim() + ` font-${this.state.fontSize}`;
+    const scale = { xs:'0.85', sm:'0.92', md:'1', lg:'1.1', xl:'1.2' };
+    document.documentElement.style.setProperty('--font-size-scale', scale[this.state.fontSize]);
   }
 
   i18n(key) {
