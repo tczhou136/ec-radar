@@ -3,60 +3,17 @@ import { nativeBridge } from './native-bridge.js';
 
 const ENV = 'dev';
 const appConfig = ENV_CONFIG[ENV] || ENV_CONFIG.dev;
+const MOCK_PRODUCTS = [];
 
-const MOCK_PRODUCTS = [
-  { id: 1, title: '复古印花连衣裙女夏2024新款收腰显瘦气质长裙', price: 168, platform: 'taobao', sales: 12580, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20vintage%20floral%20dress%20summer%20fashion&image_size=portrait_4_3', desc: '优质面料，精致印花，显瘦版型', url: 'https://item.taobao.com/item.htm?id=6987654321' },
-  { id: 2, title: '法式小众碎花连衣裙夏季温柔风初恋裙', price: 199, platform: 'tmall', sales: 8920, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=french%20style%20floral%20dress%20romantic%20summer&image_size=portrait_4_3', desc: '法式浪漫，优雅气质，甜美可人', url: 'https://detail.tmall.com/item.htm?id=6987654322' },
-  { id: 3, title: '复古宫廷风连衣裙女夏装新款方领收腰长裙', price: 259, platform: 'jd', sales: 5670, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vintage%20royal%20style%20dress%20elegant%20summer&image_size=portrait_4_3', desc: '宫廷复古，高贵典雅，品质之选', url: 'https://item.jd.com/100000123456.html' },
-  { id: 4, title: '雪纺碎花连衣裙夏季薄款宽松显瘦中长款', price: 89, platform: 'pdd', sales: 25680, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chiffon%20floral%20dress%20lightweight%20summer&image_size=portrait_4_3', desc: '轻盈雪纺，透气舒适，超值之选', url: 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820933' },
-  { id: 5, title: '改良旗袍连衣裙夏季新款复古中国风裙子', price: 218, platform: 'xiaohongshu', sales: 6340, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20qipao%20dress%20chinese%20style%20elegant&image_size=portrait_4_3', desc: '改良旗袍，古韵今风，优雅大方', url: 'https://www.xiaohongshu.com/item/6987654325' },
-  { id: 6, title: '气质高腰阔腿裤女夏季薄款显瘦垂感直筒裤', price: 129, platform: 'taobao', sales: 18920, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20high%20waist%20wide%20leg%20pants%20summer&image_size=portrait_4_3', desc: '高腰显瘦，垂感十足，百搭时尚', url: 'https://item.taobao.com/item.htm?id=6987654326' },
-  { id: 7, title: '小香风套装女夏2024新款气质名媛两件套', price: 358, platform: 'tmall', sales: 4520, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chanel%20style%20two%20piece%20set%20elegant%20summer&image_size=portrait_4_3', desc: '小香风设计，名媛气质，精致优雅', url: 'https://detail.tmall.com/item.htm?id=6987654327' },
-  { id: 8, title: '纯棉T恤女夏季新款宽松韩版百搭上衣', price: 59, platform: 'pdd', sales: 32150, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cotton%20tshirt%20women%20casual%20summer%20fashion&image_size=portrait_4_3', desc: '纯棉面料，舒适透气，简约百搭', url: 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820938' },
-  { id: 9, title: '真丝衬衫女夏季新款气质通勤桑蚕丝上衣', price: 428, platform: 'jd', sales: 2890, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=silk%20blouse%20elegant%20office%20wear%20summer&image_size=portrait_4_3', desc: '真丝面料，顺滑舒适，职场优雅', url: 'https://item.jd.com/100000123459.html' },
-  { id: 10, title: '韩版宽松牛仔外套女春秋新款百搭夹克', price: 179, platform: 'douyin', sales: 9870, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=denim%20jacket%20women%20casual%20fashion&image_size=portrait_4_3', desc: '韩版设计，百搭时尚，休闲随性', url: 'https://v.douyin.com/iU8X7fY/' },
-  { id: 11, title: '高腰显瘦半身裙女夏季新款a字裙中长款', price: 99, platform: '1688', sales: 15680, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=high%20waist%20a%20line%20skirt%20elegant%20summer&image_size=portrait_4_3', desc: '高腰设计，显瘦显高，优雅大方', url: 'https://detail.1688.com/offer/6987654331.html' },
-  { id: 12, title: '仙女网纱半身裙夏季新款高腰显瘦长裙', price: 138, platform: 'kuaishou', sales: 7650, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tulle%20skirt%20fairy%20style%20elegant%20summer&image_size=portrait_4_3', desc: '网纱设计，仙气飘飘，梦幻甜美', url: 'https://www.kuaishou.com/goods/detail/6987654332' },
-  { id: 13, title: '轻奢真皮手提包女新款时尚百搭单肩包', price: 399, platform: 'weipinhui', sales: 3420, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=leather%20handbag%20luxury%20fashion%20elegant&image_size=portrait_4_3', desc: '真皮材质，精致工艺，时尚百搭', url: 'https://detail.vip.com/detail-1723155623.html' },
-  { id: 14, title: '简约百搭链条包女夏季新款斜挎小方包', price: 159, platform: 'taobao', sales: 12340, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chain%20shoulder%20bag%20minimalist%20fashion&image_size=portrait_4_3', desc: '简约设计，链条装饰，精致小巧', url: 'https://item.taobao.com/item.htm?id=6987654334' },
-  { id: 15, title: '复古珍珠项链女气质锁骨链简约百搭饰品', price: 69, platform: 'tmall', sales: 18760, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pearl%20necklace%20vintage%20elegant%20jewelry&image_size=portrait_4_3', desc: '珍珠设计，优雅气质，百搭饰品', url: 'https://detail.tmall.com/item.htm?id=6987654335' },
-  { id: 16, title: '苹果iPhone 16 Pro Max 256GB 原色钛金属', price: 8999, platform: 'jd', sales: 85600, image: '', desc: 'A18 Pro芯片，4800万像素三摄，钛金属设计', url: 'https://item.jd.com/100000123460.html' },
-  { id: 17, title: '华为MatePad Pro 13.2英寸平板电脑', price: 4299, platform: 'tmall', sales: 42300, image: '', desc: 'OLED柔性屏，星闪连接，天生会画', url: 'https://detail.tmall.com/item.htm?id=6987654336' },
-  { id: 18, title: '联想小新Pro 16 2024轻薄本笔记本电脑', price: 5299, platform: 'jd', sales: 31200, image: '', desc: '锐龙7-8845H，2.5K高刷屏，轻薄长续航', url: 'https://item.jd.com/100000123461.html' },
-  { id: 19, title: '索尼WH-1000XM5无线降噪耳机', price: 1999, platform: 'taobao', sales: 68700, image: '', desc: '旗舰级降噪，30小时续航，佩戴舒适', url: 'https://item.taobao.com/item.htm?id=6987654337' },
-  { id: 20, title: '小米14 Ultra 徕卡光学旗舰手机', price: 5999, platform: 'pdd', sales: 94500, image: '', desc: '骁龙8Gen3，徕卡光学Summilux镜头', url: 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820939' },
-  { id: 21, title: '戴森V15 Detect无绳吸尘器', price: 4290, platform: 'jd', sales: 27600, image: '', desc: '激光探测技术，410AW强劲吸力，整机HEPA过滤', url: 'https://item.jd.com/100000123462.html' },
-  { id: 22, title: '苏泊尔球釜电饭煲4L智能预约', price: 399, platform: 'taobao', sales: 158000, image: '', desc: '球釜内胆，IH电磁加热，24小时智能预约', url: 'https://item.taobao.com/item.htm?id=6987654338' },
-  { id: 23, title: '兰蔻小黑瓶精华液100ml面部精华', price: 1080, platform: 'tmall', sales: 234000, image: '', desc: '第二代小黑瓶，微生态科技，修护肌肤屏障', url: 'https://detail.tmall.com/item.htm?id=6987654339' },
-  { id: 24, title: 'SK-II神仙水230ml护肤精华露', price: 1370, platform: 'weipinhui', sales: 189000, image: '', desc: '90%以上PITERA精华，调节水油平衡', url: 'https://detail.vip.com/detail-1723155624.html' },
-  { id: 25, title: '三只松鼠坚果大礼包10袋装零食', price: 69, platform: 'pdd', sales: 520000, image: '', desc: '每日坚果混合装，新鲜烘焙，独立小包装', url: 'https://mobile.yangkeduo.com/goods2.html?goods_id=580820940' },
-  { id: 26, title: '飞利浦电动牙刷HX9352钻石亮白', price: 499, platform: 'jd', sales: 97800, image: '', desc: '声波震动技术，5种清洁模式，智能计时', url: 'https://item.jd.com/100000123463.html' },
-  { id: 27, title: '九阳破壁机L18-P510家用多功能豆浆机', price: 299, platform: 'taobao', sales: 213000, image: '', desc: '破壁免滤，冷热双用，12小时预约', url: 'https://item.taobao.com/item.htm?id=6987654340' },
-  { id: 28, title: 'Nike Air Force 1小白鞋百搭经典板鞋', price: 799, platform: 'douyin', sales: 45600, image: '', desc: '经典AF1，百搭白色，舒适耐穿', url: 'https://v.douyin.com/iU8X7fZ/' },
-  { id: 29, title: '海蓝之谜修护精粹水150ml保湿补水', price: 880, platform: 'xiaohongshu', sales: 124000, image: '', desc: '奇迹活肤精萃，深层修护，焕亮肌肤', url: 'https://www.xiaohongshu.com/item/6987654341' },
-  { id: 30, title: '苹果AirPods Pro 2无线主动降噪耳机', price: 1399, platform: '1688', sales: 34500, image: '', desc: 'H2芯片，自适应降噪，USB-C充电', url: 'https://detail.1688.com/offer/6987654341.html' }
-];
-
-const HOT_RANKING = [
-  { rank: 1, title: '复古印花连衣裙', searchCount: 125680, trend: '+12%' },
-  { rank: 2, title: '法式小众碎花裙', searchCount: 98540, trend: '+8%' },
-  { rank: 3, title: '小香风套装', searchCount: 76320, trend: '+15%' },
-  { rank: 4, title: '改良旗袍', searchCount: 65430, trend: '+22%' },
-  { rank: 5, title: '气质真丝衬衫', searchCount: 54320, trend: '+5%' },
-  { rank: 6, title: '高腰阔腿裤', searchCount: 48760, trend: '-3%' },
-  { rank: 7, title: '仙女网纱裙', searchCount: 42340, trend: '+18%' },
-  { rank: 8, title: '轻奢真皮女包', searchCount: 38920, trend: '+7%' },
-  { rank: 9, title: '珍珠项链', searchCount: 35670, trend: '+25%' },
-  { rank: 10, title: '韩版牛仔外套', searchCount: 32450, trend: '-5%' }
-];
+const HOT_RANKING = [];
 
 class App {
   constructor() {
     this.state = {
       lang: this.getStorage('lang', 'zh'),
-      theme: this.getStorage('theme', 'pink'),
+      theme: this.getStorage('theme', 'cinnabar'),
       fontSize: this.getStorage('fontSize', 'md'),
-      favorites: JSON.parse(this.getStorage('favorites', '[]')),
+      favorites: this._loadFavorites(),
       searchHistory: JSON.parse(this.getStorage('searchHistory', '[]')),
       defaultPlatforms: JSON.parse(this.getStorage('defaultPlatforms', '["taobao","jd","pdd","tmall","1688","douyin","xiaohongshu","kuaishou","weipinhui"]')),
       defaultSort: this.getStorage('defaultSort', 'comprehensive'),
@@ -75,6 +32,7 @@ class App {
     this.currentSearch = '';
     this.currentProduct = null;
     this.currentResults = [];
+    this._currentFavFilter = '__all__';
     this.selectedPlatforms = [...this.state.defaultPlatforms];
     this.apiBase = appConfig.apiBase;
     this.eventListeners = [];
@@ -97,6 +55,7 @@ class App {
     if (FEATURE_FLAGS.ranking) this.renderRanking();
     this.navigate('home');
     this.initMeteors();
+    this.updateFavBadge();
   }
 
   addSafeListener(id, event, handler) {
@@ -160,6 +119,9 @@ class App {
     setValue('imageQuality', this.state.imageQuality);
     setValue('autoRefresh', this.state.autoRefresh);
     setChecked('soundEffect', this.state.soundEffect);
+    document.querySelector(`.theme-option[data-theme="${this.state.theme}"]`)?.classList.add('active');
+    document.querySelector(`.lang-option[data-lang="${this.state.lang}"]`)?.classList.add('active');
+    document.querySelector(`.font-option[data-size="${this.state.fontSize}"]`)?.classList.add('active');
     const savedRating = parseInt(this.getStorage('rating', '0'));
     if (savedRating > 0) {
       document.querySelectorAll('.star').forEach((star, index) => star.classList.toggle('active', index < savedRating));
@@ -180,20 +142,19 @@ class App {
 
   applyTheme() {
     const theme = THEMES[this.state.theme];
+    if (!theme) return;
     const root = document.documentElement;
-    root.style.setProperty('--primary', theme.primary);
-    root.style.setProperty('--primary-dark', theme.primary_dark);
-    root.style.setProperty('--primary-light', theme.primary_light);
-    root.style.setProperty('--primary-glow', `${theme.primary}99`);
-    root.style.setProperty('--border-glow', `${theme.primary}66`);
-    root.style.setProperty('--primary-grad', `linear-gradient(135deg, ${theme.primary}, ${theme.primary_light}, ${theme.primary_dark})`);
-    const hex = theme.primary.replace('#', '');
-    root.style.setProperty('--border', `rgba(${parseInt(hex.substring(0, 2), 16)}, ${parseInt(hex.substring(2, 4), 16)}, ${parseInt(hex.substring(4, 6), 16)}, 0.12)`);
+    root.style.setProperty('--cinnabar', theme.primary);
+    root.style.setProperty('--cinnabar-hover', theme.hover);
+    root.style.setProperty('--cinnabar-light', theme.light);
+    root.style.setProperty('--ink', theme.ink);
+    root.style.setProperty('--ink-secondary', theme.inkSec);
+    root.style.setProperty('--ink-muted', theme.inkMuted);
   }
 
   applyFontSize() {
-    const sizes = { sm: '0.9rem', md: '1rem', lg: '1.1rem' };
-    document.documentElement.style.fontSize = sizes[this.state.fontSize];
+    const sizes = { sm: '0.85', md: '1', lg: '1.15' };
+    document.body.style.zoom = sizes[this.state.fontSize];
   }
 
   i18n(key) {
@@ -230,7 +191,7 @@ class App {
     document.querySelectorAll('.lang-option').forEach(opt => opt.addEventListener('click', (e) => this.changeLanguage(e.currentTarget.dataset.lang)));
     document.querySelectorAll('.theme-option').forEach(opt => opt.addEventListener('click', (e) => this.changeTheme(e.currentTarget.dataset.theme)));
     document.querySelectorAll('.font-option').forEach(opt => opt.addEventListener('click', (e) => this.changeFontSize(e.currentTarget.dataset.size)));
-    this.addSafeListener('btnDetailFavorite', 'click', () => this.toggleFavorite());
+    this.addSafeListener('btnDetailFavorite', 'click', () => { if (this.currentProduct) this.toggleFavorite(this.currentProduct); });
     this.addSafeListener('btnBuyNow', 'click', () => { if (this.currentProduct) this.openPlatformApp(this.currentProduct); });
     this.addSafeListener('defaultSort', 'change', (e) => { this.state.defaultSort = e.target.value; this.setStorage('defaultSort', e.target.value); });
     this.addSafeListener('priceMin', 'change', (e) => { this.state.priceMin = parseInt(e.target.value) || 0; this.setStorage('priceMin', this.state.priceMin.toString()); });
@@ -399,28 +360,76 @@ class App {
     this.renderSearchHistory();
   }
 
-  renderFavorites() {
+  renderFavorites(filter = '') {
     const container = document.getElementById('favoritesList');
+    if (!container) return;
     const trans = I18N[this.state.lang];
-    if (this.state.favorites.length === 0) { container.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text3)">${trans.no_favorites}</div>`; return; }
-    const favProducts = this.state.favorites.map(id => this.findProduct(id)).filter(p => p);
-    container.innerHTML = favProducts.map(product => this.createProductCard(product)).join('');
-    this.addSafeListenerToSelector('.product-card', 'click', (e) => {
-      if (e.target.classList.contains('open-app-btn') || e.target.classList.contains('copy-link-btn')) return;
-      this.showDetail(parseInt(e.currentTarget.dataset.id));
+    const favs = this.state.favorites;
+    if (favs.length === 0) {
+      container.innerHTML = `<div class="fav-empty"><div class="fav-empty-icon">♡</div><div class="fav-empty-text">${this.escapeHtml(trans.no_favorites)}</div><div class="fav-empty-sub">去搜索页收藏心仪的商品吧</div></div>`;
+      this._renderFavTags(null); this._renderFavSearch(null);
+      return;
+    }
+    const allTags = [...new Set(favs.flatMap(f => f.tags || []))];
+    let filtered = favs;
+    if (filter && filter !== '__all__') filtered = favs.filter(f => (f.tags || []).includes(filter));
+    const searchInput = document.getElementById('favSearchInput');
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    if (q) filtered = filtered.filter(f => (f.title || '').toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q));
+    const groups = {};
+    filtered.forEach(f => { const p = f.platform || 'other'; if (!groups[p]) groups[p] = []; groups[p].push(f); });
+    let html = `<div class="fav-count">${trans.my_favorites || '我的收藏'} <span class="fav-count-num">${favs.length}件</span></div>`;
+    if (Object.keys(groups).length === 0) {
+      html += `<div class="fav-empty"><div class="fav-empty-text">无匹配结果</div></div>`;
+    } else {
+      Object.keys(groups).forEach(platform => {
+        const name = (PLATFORMS[platform] || {}).name || platform;
+        const icon = (PLATFORMS[platform] || {}).icon || '';
+        html += `<div class="fav-group"><div class="fav-group-header">${icon ? `<img src="${icon}" class="fav-group-icon">` : ''}<span class="fav-group-name">${this.escapeHtml(name)}</span><span class="fav-group-count">${groups[platform].length}件</span></div>`;
+        groups[platform].forEach(f => {
+          const days = Math.floor((Date.now() - new Date(f.addedAt).getTime()) / 86400000);
+          const timeStr = days === 0 ? '今天' : days < 7 ? `${days}天前` : new Date(f.addedAt).toLocaleDateString('zh-CN');
+          html += `<div class="fav-item" data-id="${f.id}"><div class="fav-item-img">${f.image ? `<img src="${this.escapeHtml(f.image)}" onerror="this.style.display='none';this.parentElement.textContent='📦'">` : '📦'}</div><div class="fav-item-body"><div class="fav-item-title">${this.escapeHtml(f.title)}</div><div class="fav-item-meta"><span class="fav-item-price">¥${f.price}</span>${f.savedPrice && f.savedPrice !== f.price ? `<span class="fav-item-price-old">¥${f.savedPrice}</span><span class="fav-item-drop ${f.price < f.savedPrice ? 'down' : ''}">${f.price < f.savedPrice ? `↓¥${f.savedPrice - f.price}` : `↑¥${f.price - f.savedPrice}`}</span>` : ''}<span class="fav-item-time">${timeStr}</span></div>${f.note ? `<div class="fav-item-note">📝 ${this.escapeHtml(f.note)}</div>` : ''}${(f.tags || []).length > 0 ? `<div class="fav-item-tags">${f.tags.map(t => `<span class="fav-tag">${this.escapeHtml(t)}</span>`).join('')}</div>` : ''}</div><button class="fav-item-remove" title="移出收藏">✕</button></div>`;
+        });
+        html += `</div>`;
+      });
+    }
+    container.innerHTML = html;
+    this._renderFavTags(allTags);
+    this._renderFavSearch(favs.length);
+    this.addSafeListenerToSelector('.fav-item', 'click', (e) => {
+      if (e.target.closest('.fav-item-remove')) return;
+      const product = this.state.favorites.find(f => f.id === parseInt(e.currentTarget.dataset.id));
+      if (product) this.showDetail(product.id);
     });
-    this.addSafeListenerToSelector('.open-app-btn', 'click', (e) => {
-      e.stopPropagation();
-      const product = this.findProduct(parseInt(e.currentTarget.dataset.productId));
-      if (product) this.openPlatformApp(product);
+    this.addSafeListenerToSelector('.fav-item-remove', 'click', (e) => {
+      e.stopPropagation(); const item = e.currentTarget.closest('.fav-item');
+      const idx = this.state.favorites.findIndex(f => f.id === parseInt(item.dataset.id));
+      if (idx > -1) { this.state.favorites.splice(idx, 1); this.setStorage('favorites', JSON.stringify(this.state.favorites)); this.updateFavBadge(); this.renderFavorites(this._currentFavFilter); this.showToast('已移除收藏'); }
     });
-    this.addSafeListenerToSelector('.copy-link-btn', 'click', (e) => {
-      e.stopPropagation();
-      const product = this.findProduct(parseInt(e.currentTarget.dataset.productId));
-      if (product && product.url) {
-        navigator.clipboard.writeText(product.url).then(() => this.showToast(I18N[this.state.lang].link_copied || '链接已复制')).catch(() => this.showToast(I18N[this.state.lang].copy_failed || '复制失败'));
-      }
+  }
+
+  _renderFavTags(allTags) {
+    const el = document.getElementById('favTags');
+    if (!el) return;
+    if (!allTags || allTags.length === 0) { el.innerHTML = ''; return; }
+    let html = `<button class="fav-tag-btn active" data-tag="__all__">全部</button>`;
+    allTags.forEach(t => { html += `<button class="fav-tag-btn" data-tag="${this.escapeHtml(t)}">${this.escapeHtml(t)}</button>`; });
+    el.innerHTML = html;
+    this.addSafeListenerToSelector('.fav-tag-btn', 'click', (e) => {
+      document.querySelectorAll('.fav-tag-btn').forEach(b => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      this._currentFavFilter = e.currentTarget.dataset.tag;
+      this.renderFavorites(this._currentFavFilter);
     });
+  }
+
+  _renderFavSearch(hasItems) {
+    const el = document.getElementById('favSearchWrap');
+    if (!el) return;
+    el.innerHTML = hasItems ? `<div class="fav-search"><input type="text" id="favSearchInput" placeholder="搜索收藏…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M21 21l-4.08-4.08"/></svg></div>` : '';
+    const inp = document.getElementById('favSearchInput');
+    if (inp) inp.addEventListener('input', () => this.renderFavorites(this._currentFavFilter || '__all__'));
   }
 
   async fetchSearchResults(keyword) {
@@ -518,16 +527,19 @@ class App {
     const allPlatforms = Object.keys(PLATFORM_SEARCH_URLS);
     const isAllSelected = this.selectedPlatforms.length === allPlatforms.length;
     const trans = I18N[this.state.lang];
-    let html = `<div class="platform-filter-container"><button class="platform-filter-btn ${isAllSelected ? 'active' : ''}" data-platform="all">${trans.all || '全部'}</button>`;
+    let html = `<div class="platform-filter-label">选择平台</div>`;
+    html += `<div class="platform-select-all"><button class="platform-filter-btn all-btn ${isAllSelected ? 'active' : ''}" data-platform="all">全选</button></div>`;
+    html += `<div class="platform-grid">`;
     allPlatforms.forEach(platform => {
       const isSelected = this.selectedPlatforms.includes(platform);
       const platformName = PLATFORMS[platform]?.name || platform;
       const icon = PLATFORMS[platform]?.icon || '';
-      const skipIcon = ['taobao', 'pdd', 'tmall'].includes(platform);
-      html += `<button class="platform-filter-btn ${isSelected ? 'active' : ''}" data-platform="${platform}">${skipIcon ? '' : `<img src="${icon}" class="platform-filter-icon">`}${platformName}</button>`;
+      html += `<button class="platform-grid-btn ${isSelected ? 'active' : ''}" data-platform="${platform}"><img src="${icon}" class="platform-filter-icon">${platformName}</button>`;
     });
-    bar.innerHTML = html + '</div>';
-    this.addSafeListenerToSelector('.platform-filter-btn', 'click', (e) => { e.stopPropagation(); this.togglePlatformFilter(e.currentTarget.dataset.platform); });
+    html += `</div>`;
+    bar.innerHTML = html;
+    this.addSafeListenerToSelector('.platform-grid-btn', 'click', (e) => { e.stopPropagation(); this.togglePlatformFilter(e.currentTarget.dataset.platform); });
+    this.addSafeListenerToSelector('.all-btn', 'click', (e) => { e.stopPropagation(); this.togglePlatformFilter('all'); });
   }
 
   togglePlatformFilter(platform) {
@@ -638,15 +650,57 @@ class App {
     });
   }
 
-  toggleFavorite() {
-    if (!this.currentProduct) return;
-    const id = this.currentProduct.id;
-    const index = this.state.favorites.indexOf(id);
-    const btn = document.getElementById('btnDetailFavorite');
+  toggleFavorite(product) {
+    if (!product || !product.id) return;
+    const id = product.id;
+    const index = this.state.favorites.findIndex(f => f.id === id);
     const trans = I18N[this.state.lang];
-    if (index > -1) { this.state.favorites.splice(index, 1); if (btn) btn.classList.remove('favorited'); this.showToast(trans.remove_favorite); }
-    else { this.state.favorites.push(id); if (btn) btn.classList.add('favorited'); this.showToast(trans.add_favorite); }
+    if (index > -1) {
+      this.state.favorites.splice(index, 1);
+      this.showToast(trans.remove_favorite);
+    } else {
+      // 安全校验: 仅允许白名单平台
+      if (!PLATFORMS[product.platform]) { this.showToast('平台不支持收藏'); return; }
+      // 存储完整商品数据（持久化）
+      this.state.favorites.unshift({
+        id: product.id,
+        title: String(product.title).slice(0, 120),
+        price: Number(product.price) || 0,
+        platform: product.platform,
+        url: String(product.url || ''),
+        image: String(product.image || ''),
+        desc: String(product.desc || '').slice(0, 200),
+        addedAt: new Date().toISOString(),
+        savedPrice: Number(product.price) || 0,
+        tags: [], note: ''
+      });
+      this.showToast(trans.add_favorite);
+    }
     this.setStorage('favorites', JSON.stringify(this.state.favorites));
+    this.updateFavBadge();
+    const btn = document.getElementById('btnDetailFavorite');
+    if (btn) btn.classList.toggle('favorited', index === -1);
+  }
+
+  _loadFavorites() {
+    try {
+      const raw = JSON.parse(this.getStorage('favorites', '[]'));
+      if (!Array.isArray(raw)) return [];
+      // 迁移旧格式（纯数字ID）→ 新格式（对象）
+      if (raw.length > 0 && typeof raw[0] === 'number') return [];
+      return raw.filter(f => f && f.id && PLATFORMS[f.platform]);
+    } catch { return []; }
+  }
+
+  updateFavBadge() {
+    const nav = document.querySelector('.nav-item[data-page="favorites"]');
+    if (!nav) return;
+    const count = this.state.favorites.length;
+    let badge = nav.querySelector('.fav-badge');
+    if (count > 0) {
+      if (!badge) { badge = document.createElement('span'); badge.className = 'fav-badge'; nav.appendChild(badge); }
+      badge.textContent = count > 99 ? '99+' : String(count);
+    } else if (badge) badge.remove();
   }
 
   async openPlatformApp(product) {
@@ -659,6 +713,7 @@ class App {
 
   renderRanking() {
     const container = document.getElementById('rankingList');
+    if (!container) return;
     container.innerHTML = HOT_RANKING.map(item => `
       <div class="ranking-item">
         <div class="ranking-num">${item.rank}</div>
@@ -706,7 +761,7 @@ class App {
     localStorage.clear();
     Object.entries(saved).forEach(([k, v]) => { if (v) this.setStorage(k, v); });
     this.state = {
-      lang: this.getStorage('lang', 'zh'), theme: this.getStorage('theme', 'pink'), fontSize: this.getStorage('fontSize', 'md'),
+      lang: this.getStorage('lang', 'zh'), theme: this.getStorage('theme', 'cinnabar'), fontSize: this.getStorage('fontSize', 'md'),
       favorites: [], searchHistory: [], defaultPlatforms: ['taobao', 'jd', 'pdd', 'tmall', '1688', 'douyin', 'xiaohongshu', 'kuaishou', 'weipinhui'],
       defaultSort: 'comprehensive', priceMin: 0, priceMax: 0,
       notifyPriceDrop: true, notifyNewArrival: false, notifyPromotion: true,
@@ -717,8 +772,7 @@ class App {
   }
 
   exportFavorites() {
-    const favProducts = this.state.favorites.map(id => this.findProduct(id)).filter(p => p);
-    const blob = new Blob([JSON.stringify(favProducts, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(this.state.favorites, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -734,6 +788,7 @@ class App {
     if (confirm(I18N[this.state.lang].confirm_clear_favorites)) {
       this.state.favorites = [];
       this.setStorage('favorites', '[]');
+      this.updateFavBadge();
       this.showToast(I18N[this.state.lang].favorites_cleared);
     }
   }
