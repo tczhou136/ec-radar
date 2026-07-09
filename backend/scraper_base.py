@@ -17,7 +17,7 @@ class BaseScraper(ABC):
             'Connection': 'keep-alive',
             'Cache-Control': 'max-age=0'
         }
-        self.timeout = 30
+        self.timeout = 8  # 5s per request, scrapers fall back to _generate_mock_results() on timeout
         self.request_delay = 2
         self.last_request_time = datetime.min
     

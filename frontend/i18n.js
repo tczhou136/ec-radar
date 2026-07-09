@@ -1,4 +1,4 @@
-const I18N = {
+﻿const I18N = {
   zh: {
     app_desc: '寻好物，比实惠，雅致生活',
     search_placeholder: '输入商品关键词…',
@@ -152,8 +152,7 @@ const I18N = {
     copy_failed: '复制失败',
     code_sent: '验证码已发送',
     register_success: '注册成功',
-    search_failed: '搜索失败，请重试'
-  },
+    search_failed: '搜索失败，请重试',
   en: {
     app_desc: 'Find good things, compare prices, elegant life',
     search_placeholder: 'Enter product keywords…',
@@ -1246,3 +1245,4 @@ const I18N = {
     search: 'Suche'
   }
 };
+

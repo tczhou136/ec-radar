@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#c43a31">
-  <meta name="description" content="闺中比价 — 寻好物 · 比实惠 · 雅致生活">
-  <title>闺中比价</title>
+  <meta name="description" content="择物集国内版 — 精选好物 · 择优而取">
+  <title>择物集</title>
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
   <script src="i18n.js"></script>
   <style>
     /* ═══════════════════════════════════════════
-       闺中比价 · 再设计
+       择物集
        Restrained · Tinted Neutrals · One Accent
        ═══════════════════════════════════════════ */
 
@@ -102,6 +102,22 @@
       border-radius: 50%; animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .registration-modal { position: fixed; inset: 0; z-index: 150; background: rgba(248,246,242,0.92); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .hidden-section { display: none !important; }
+    .reg-panel { background: #fff; width: 100%; max-width: 360px; padding: 32px 24px 24px; position: relative; border: 1px solid var(--border); border-radius: var(--radius); }
+    .reg-panel h3 { font-family: 'Noto Serif SC', serif; font-size: 18px; margin-bottom: 4px; letter-spacing: 4px; }
+    .reg-panel p { font-size: 12px; color: var(--ink-muted); margin-bottom: 24px; }
+    .reg-input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; outline: none; transition: border-color 0.2s; margin-bottom: 12px; box-sizing: border-box; }
+    .reg-input:focus { border-color: var(--cinnabar); }
+    .reg-code-row { display: flex; gap: 8px; }
+    .reg-code-row .reg-input { flex: 1; margin-bottom: 0; }
+    .reg-code-row button { width: 110px; height: 44px; flex-shrink: 0; border: 1px solid var(--cinnabar); background: #fff; color: var(--cinnabar); font-size: 12px; cursor: pointer; border-radius: var(--radius); transition: all 0.2s; }
+    .reg-code-row button:hover { background: var(--cinnabar); color: #fff; }
+    .reg-code-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .reg-submit { width: 100%; height: 44px; margin-top: 8px; border: none; background: var(--cinnabar); color: #fff; font-size: 14px; letter-spacing: 2px; cursor: pointer; border-radius: var(--radius); transition: background 0.2s; }
+    .reg-submit:hover { background: var(--cinnabar-dark, #a82d25); }
+    .reg-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 22px; color: var(--ink-muted); cursor: pointer; line-height: 1; }
+    .reg-agreement { font-size: 11px; color: var(--ink-muted); text-align: center; margin-top: 16px; line-height: 1.6; }
 
     /* ═══════ 首页 ═══════ */
     #page-home {
@@ -645,10 +661,36 @@
   <div class="toast" id="toast"></div>
   <div class="loading-overlay" id="loadingOverlay"><div class="loading-spinner"></div></div>
 
+  <!-- ═══════ 注册弹窗 ═══════ -->    <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+      <div style="background:var(--cinnabar);color:#fff;border-radius:10px;padding:20px;text-align:center;">
+        <div style="font-size:20px;font-weight:600;margin-bottom:4px;" data-i18n="member_title">会员中心</div>
+        <div style="font-size:13px;opacity:.8;" data-i18n="member_card_desc">跨平台比价、价格提醒等专属功能</div>
+        <div style="margin-top:12px;font-size:24px;font-weight:700;"><span id="memberStatusText">--</span></div>
+        <div style="font-size:12px;opacity:.7;margin-top:4px;">会员状态</div>
+      </div>
+      <input id="memberCode" class="input" placeholder="输入激活码" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:var(--radius);text-align:center;font-size:16px;letter-spacing:2px;">
+      <button id="memberActivate" class="btn primary" style="width:100%;" data-i18n="member_activate_btn">激活会员</button>
+    </div>
+  </div>
+<div class="registration-modal" id="registrationSection">
+    <div class="reg-panel">
+      <button class="reg-close" id="regCloseBtn">&times;</button>
+      <h3>用户注册</h3>
+      <p>精选好物，极致比价</p>
+      <input class="reg-input" id="regPhone" type="tel" placeholder="请输入手机号" maxlength="11">
+      <div class="reg-code-row">
+        <input class="reg-input" id="regCode" type="text" placeholder="6位验证码" maxlength="6">
+        <button id="regSendCode">获取验证码</button>
+      </div>
+      <button class="reg-submit" id="regSubmit">注册</button>
+      <div class="reg-agreement">注册即表示同意《用户协议》和《隐私政策》</div>
+    </div>
+  </div>
+
   <!-- ═══════ 首页 ═══════ -->
   <section class="page" id="page-home">
     <div class="home-brand">
-      <div class="logo-chinese">闺中</div>
+      <div class="logo-chinese">择物集</div>
       <div class="seal">价比于物</div>
       <div class="divider"></div>
       <div class="tagline">
@@ -769,8 +811,7 @@
           <input type="checkbox" id="notifyNewArrival">
         </div>
       </div>
-
-      <div class="settings-group">
+<div class="settings-group">
         <div class="settings-group-title">缓存</div>
         <div class="settings-row" style="cursor:pointer" id="btnClearCache">
           <span class="label" data-i18n="clear_cache">清除缓存</span>
@@ -836,3 +877,8 @@
   <script type="module" src="app.js"></script>
 </body>
 </html>
+
+
+
+
+

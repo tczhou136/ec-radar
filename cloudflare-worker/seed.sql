@@ -1,0 +1,13 @@
+﻿INSERT OR IGNORE INTO products (id,title,desc,price,sales,platform,url,image,created_at,updated_at) VALUES
+(1,'复古印花连衣裙女夏2024新款收腰显瘦气质长裙','优质面料 精致印花 显瘦版型',168,12580,'taobao','https://item.taobao.com/item.htm?id=6987654321','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20vintage%20floral%20dress%20summer%20fashion&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(2,'法式小众碎花连衣裙夏季温柔风初恋裙','法式浪漫 优雅气质 甜美可人',199,8920,'tmall','https://detail.tmall.com/item.htm?id=6987654322','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=french%20style%20floral%20dress%20romantic%20summer&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(3,'复古宫廷风连衣裙女夏装新款方领收腰长裙','宫廷复古 高贵典雅 品质之选',259,5670,'jd','https://item.jd.com/100000123456.html','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vintage%20royal%20style%20dress%20elegant%20summer&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(4,'雪纺碎花连衣裙夏季薄款宽松显瘦中长款','轻盈雪纺 透气舒适 超值之选',89,25680,'pdd','https://mobile.yangkeduo.com/goods2.html?goods_id=580820933','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chiffon%20floral%20dress%20lightweight%20summer&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(5,'改良旗袍连衣裙夏季新款复古中国风裙子','改良旗袍 古韵今风 优雅大方',218,6340,'xiaohongshu','https://www.xiaohongshu.com/item/6987654325','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20qipao%20dress%20chinese%20style%20elegant&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(6,'气质高腰阔腿裤女夏季薄款显瘦垂感直筒裤','高腰显瘦 垂感十足 百搭时尚',129,18920,'taobao','https://item.taobao.com/item.htm?id=6987654326','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20high%20waist%20wide%20leg%20pants%20summer&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(7,'小香风套装女夏2024新款气质名媛两件套','小香风设计 名媛气质 精致优雅',358,4520,'tmall','https://detail.tmall.com/item.htm?id=6987654327','https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chanel%20style%20two%20piece%20set%20elegant%20summer&image_size=portrait_4_3','2024-01-01','2024-01-15'),
+(8,'纯棉T恤女夏季新款宽松韩版百搭上衣','纯棉面料 舒适透气 简约百搭',59,32150,'pdd','https://mobile.yangkeduo.com/goods2.html?goods_id=580820938','2024-01-01','2024-01-15'),
+(9,'真丝衬衫女夏季新款气质通勤桑蚕丝上衣','真丝面料 顺滑舒适 职场优雅',428,2890,'jd','https://item.jd.com/100000123459.html','2024-01-01','2024-01-15'),
+(10,'韩版宽松牛仔外套女春秋新款百搭夹克','韩版设计 百搭时尚 休闲随性',179,9870,'douyin','https://v.douyin.com/iU8X7fY/','2024-01-01','2024-01-15'),
+(11,'高腰显瘦半身裙女夏季新款a字裙中长款','高腰设计 显瘦显高 优雅大方',99,15680,'1688','https://detail.1688.com/offer/6987654331.html','2024-01-01','2024-01-15'),
+(12,'仙女网纱半身裙夏季新款高腰显瘦长裙','网纱设计 仙气飘飘 梦幻甜美',138,7650,'kuaishou','https://www.kuaishou.com/goods/detail/6987654332','2024-01-01','2024-01-15');

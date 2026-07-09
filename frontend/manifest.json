@@ -1,9 +1,8 @@
-{
-  "name": "闺中比价",
-  "short_name": "闺中比价",
-  "description": "专为中国女性打造的古风比价工具",
+﻿{
+  "name": "择物集",
+  "short_name": "择物集",
+  "description": "择物集国内版 — 精选好物 · 择优而取",
   "version": "2.0.0",
-  "manifest_version": 3,
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
@@ -55,13 +54,15 @@
   "related_applications": [
     {
       "platform": "play",
-      "id": "com.guizhong.bijia",
-      "url": "https://play.google.com/store/apps/details?id=com.guizhong.bijia"
+      "id": "com.zewu.app",
+      "url": "https://play.google.com/store/apps/details?id=com.zewu.app"
     },
     {
       "platform": "itunes",
-      "id": "com.guizhong.bijia",
+      "id": "com.zewu.app",
       "url": "https://apps.apple.com/cn/app/id000000000"
     }
   ]
 }
+
+

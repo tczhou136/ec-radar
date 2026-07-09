@@ -1,12 +1,14 @@
-export const APP_BASE = {
-  name: '闺中比价',
+﻿export const APP_BASE = {
+  name: '择物集',
   version: '3.0.0',
-  description: '专为中国女性打造的时尚比价工具',
-  scheme: 'bijia://',
-  bundleId: 'com.guizhong.bijia',
-  packageName: 'com.guizhong.bijia',
-  copyright: '2024 闺中比价',
+  description: '择物集国内版 · 精选好物 · 择优而取',
+  scheme: 'zewu://',
+  bundleId: 'com.zewu.app',
+  packageName: 'com.zewu.app',
+  copyright: '2024 择物集',
   supportEmail: 'support@guizhongbj.com',
   privacyPolicy: 'https://www.guizhongbj.com/privacy',
   termsOfService: 'https://www.guizhongbj.com/terms'
 };
+
+

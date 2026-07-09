@@ -1,4 +1,4 @@
-{
+﻿{
   "type": "excalidraw",
   "version": 2,
   "source": "hermes-agent",
@@ -7,10 +7,10 @@
       "type": "text",
       "id": "title",
       "x": 60, "y": 20, "width": 600, "height": 35,
-      "text": "闺中比价 — 全部按钮逻辑图",
+      "text": "择物集 — 全部按钮逻辑图",
       "fontSize": 28, "fontFamily": 1, "strokeColor": "#1e1e1e",
       "textAlign": "center", "verticalAlign": "middle",
-      "originalText": "闺中比价 — 全部按钮逻辑图", "autoResize": true
+      "originalText": "择物集 — 全部按钮逻辑图", "autoResize": true
     },
 
     {"type":"text","id":"legend1","x":60,"y":65,"width":400,"height":20,"text":"🟦 蓝色=跳转导航    🟩 绿色=搜索/数据    🟧 橙色=外部跳转    🟪 紫色=设置","fontSize":14,"fontFamily":1,"strokeColor":"#666","originalText":"","autoResize":true,"textAlign":"left"},
@@ -147,3 +147,4 @@
     "viewBackgroundColor": "#ffffff"
   }
 }
+

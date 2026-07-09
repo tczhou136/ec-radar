@@ -1,0 +1,8 @@
+﻿name = "zewu-api"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zewu-db"
+database_id = "YOUR_DATABASE_ID"

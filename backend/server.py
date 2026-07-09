@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import sys
 import json
+import signal
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 from db import Database
@@ -60,7 +61,20 @@ class HTTPHandler(BaseHTTPRequestHandler):
         pass
 
 def run_server():
+    global server
     server = HTTPServer(('0.0.0.0', PORT), HTTPHandler)
+    
+    def graceful_shutdown(signum, frame):
+        print(f'\nShutting down server...')
+        server.shutdown()
+        sys.exit(0)
+    
+    try:
+        signal.signal(signal.SIGINT, graceful_shutdown)
+        signal.signal(signal.SIGTERM, graceful_shutdown)
+    except ValueError:
+        pass
+    
     print(f'Server running on http://localhost:{PORT}')
     server.serve_forever()
 
@@ -68,4 +82,21 @@ if __name__ == '__main__':
     db = Database()
     db.init_tables()
     db.load_mock_data()
+
+    try:
+        import asyncio
+        from scraper_manager import ScraperManager
+        async def startup_scrape():
+            manager = ScraperManager()
+            results = await manager.search_all("热卖商品")
+            saved = 0
+            for p in results:
+                if db.add_product(p) > 0:
+                    saved += 1
+            return len(results), saved
+        total, saved = asyncio.run(startup_scrape())
+        print(f"Startup scrape: {total} products, {saved} new")
+    except Exception as e:
+        print(f"Startup scrape skipped: {e}")
+
     run_server()

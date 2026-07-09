@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Boot Health Check — 启动即体检，没事silent有事秒报"""
 import subprocess, json, os, sys
 from datetime import datetime
@@ -46,3 +46,4 @@ if failed_low: lines.append(f'\n🔵 低危 {len(failed_low)}项')
 if failed_low: [lines.append(f'  ℹ️ {c["name"]}: {c["detail"]}') for c in failed_low]
 print('\n'.join(lines))
 sys.exit(1 if failed_high else 0)
+

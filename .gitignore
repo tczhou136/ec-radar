@@ -1,14 +1,44 @@
-node_modules/
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.db
-*.db-shm
-*.db-wal
-.env
+*.py[cod]
+*$py.class
+*.egg-info/
 dist/
 build/
+*.egg
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+
+# Android/Capacitor
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab
+*.keystore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
 .DS_Store
 Thumbs.db
-android/app/build/outputs/
-/app/
+
+# Logs
+*.log
+server.log
+
+# Database (local sqlite)
+*.db
+*.db-journal
+
+# Temp
+/tmp/

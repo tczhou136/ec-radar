@@ -1,7 +1,7 @@
-{
-  "name": "闺中比价",
+﻿{
+  "name": "择物集",
   "version": "1.0.0",
-  "description": "专为中国女性打造的古风比价工具",
+  "description": "择物集国内版 — 精选好物 · 择优而取",
   "main": "index.js",
   "scripts": {
     "sync": "npx cap sync",
@@ -21,3 +21,4 @@
     "@capacitor/ios": "^8.4.1"
   }
 }
+

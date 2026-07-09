@@ -56,11 +56,10 @@ class NativeBridge {
         document.body.removeChild(link);
       }
 
-      setTimeout(() => {
-        if (!this.isAppOpened(schemeUrl)) {
-          window.open(product.url, '_blank');
-        }
-      }, 1500);
+      const activated = await this._waitForAppActivation(1500);
+      if (!activated) {
+        window.open(product.url, '_blank');
+      }
     } catch (error) {
       window.open(product.url, '_blank');
     }
@@ -125,9 +124,29 @@ class NativeBridge {
       return false;
     }
   }
+  }
 
-  isAppOpened(url) {
-    return false;
+  _waitForAppActivation(timeout = 1500) {
+    return new Promise(resolve => {
+      let resolved = false;
+      const done = (activated) => {
+        if (resolved) return;
+        resolved = true;
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('blur', onBlur);
+        window.removeEventListener('pagehide', onPageHide);
+        resolve(activated);
+      };
+      const onVisibility = () => {
+        if (document.hidden || document.visibilityState === 'hidden') done(true);
+      };
+      const onBlur = () => done(true);
+      const onPageHide = () => done(true);
+      document.addEventListener('visibilitychange', onVisibility);
+      window.addEventListener('blur', onBlur);
+      window.addEventListener('pagehide', onPageHide);
+      setTimeout(() => done(false), timeout);
+    });
   }
 
   async share(url, title, description) {

@@ -1,17 +1,17 @@
-{
-  "appId": "com.guizhong.bijia",
-  "appName": "闺中比价",
+﻿{
+  "appId": "com.zewu.app",
+  "appName": "择物集",
   "webDir": "frontend",
   "android": {
     "allowMixedContent": false,
     "minSdkVersion": 22,
     "targetSdkVersion": 34,
-    "packageName": "com.guizhong.bijia",
+    "packageName": "com.zewu.app",
     "intentFilters": [
       {
         "action": "VIEW",
         "data": {
-          "scheme": "bijia",
+          "scheme": "zewu",
           "host": "*"
         },
         "category": ["DEFAULT", "BROWSABLE"]
@@ -19,9 +19,9 @@
     ]
   },
   "ios": {
-    "bundleId": "com.guizhong.bijia",
+    "bundleId": "com.zewu.app",
     "minimumVersion": "13.0",
-    "urlScheme": "bijia"
+    "urlScheme": "zewu"
   },
   "server": {
     "allowNavigation": [
@@ -65,3 +65,4 @@
     }
   }
 }
+

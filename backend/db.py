@@ -24,7 +24,7 @@ class Database:
             self.conn = sqlite3.connect(self.db_path, check_same_thread=False)
             self.conn.row_factory = sqlite3.Row
             self.conn.execute('PRAGMA encoding = "UTF-8"')
-            self.conn.execute('PRAGMA journal_mode = WAL')
+            self.conn.execute('PRAGMA journal_mode = DELETE')
             self.conn.execute('PRAGMA foreign_keys = ON')
         return self.conn
 
@@ -165,8 +165,7 @@ class Database:
             cursor.execute('INSERT OR IGNORE INTO features (id, name, desc) VALUES (?, ?, ?)', f)
         
         conn.commit()
-        self.close()
-    
+
     def search_products(self, keyword: str = '', platforms: List[str] = [], 
                        price_min: float = 0, price_max: float = 0, 
                        sort: str = 'comprehensive', limit: int = 50) -> List[Dict]:
@@ -197,6 +196,7 @@ class Database:
             'price_asc': 'price ASC',
             'price_desc': 'price DESC',
             'sales': 'sales DESC',
+            'rating': 'sales DESC',
             'comprehensive': 'updated_at DESC'
         }
         query += f' ORDER BY {sort_map.get(sort, "updated_at DESC")} LIMIT ?'
@@ -204,7 +204,7 @@ class Database:
         
         cursor.execute(query, args)
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def get_product(self, product_id: int) -> Optional[Dict]:
@@ -213,8 +213,7 @@ class Database:
         
         cursor.execute('SELECT * FROM products WHERE id = ?', (product_id,))
         row = cursor.fetchone()
-        self.close()
-        
+
         return dict(row) if row else None
     
     def get_favorites(self, user_id: str = 'default') -> List[Dict]:
@@ -228,7 +227,7 @@ class Database:
             ORDER BY f.created_at DESC
         ''', (user_id,))
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def toggle_favorite(self, user_id: str, product_id: int, action: str = 'add') -> bool:
@@ -247,8 +246,7 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def get_search_history(self, user_id: str = 'default', limit: int = 10) -> List[Dict]:
         conn = self.connect()
         cursor = conn.cursor()
@@ -262,7 +260,7 @@ class Database:
             LIMIT ?
         ''', (user_id, limit))
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def add_search_history(self, user_id: str, keyword: str):
@@ -289,21 +287,19 @@ class Database:
         except Exception:
             conn.rollback()
         finally:
-            self.close()
-    
+            pass
     def get_ranking(self, limit: int = 10) -> List[Dict]:
         conn = self.connect()
         cursor = conn.cursor()
         
         cursor.execute('''
-            SELECT title, SUM(sales) as total_sales 
+            SELECT id, title, sales, platform, price 
             FROM products 
-            GROUP BY title 
-            ORDER BY total_sales DESC 
+            ORDER BY sales DESC 
             LIMIT ?
         ''', (limit,))
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def get_notifications(self, user_id: str = 'default', limit: int = 20) -> List[Dict]:
@@ -317,7 +313,7 @@ class Database:
             LIMIT ?
         ''', (user_id, limit))
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def mark_notification_read(self, notification_id: int, user_id: str) -> bool:
@@ -332,8 +328,7 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def add_feedback(self, feedback_type: str, content: str, user_id: str = 'default') -> bool:
         conn = self.connect()
         
@@ -346,8 +341,7 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def add_rating(self, user_id: str, stars: int) -> bool:
         conn = self.connect()
         
@@ -361,8 +355,7 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def vote_feature(self, user_id: str, feature_id: str) -> bool:
         conn = self.connect()
         
@@ -377,15 +370,14 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def get_features(self) -> List[Dict]:
         conn = self.connect()
         cursor = conn.cursor()
         
         cursor.execute('SELECT * FROM features ORDER BY votes DESC')
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def add_product(self, product: Dict) -> int:
@@ -435,8 +427,7 @@ class Database:
             conn.rollback()
             return -1
         finally:
-            self.close()
-    
+            pass
     def add_price_history(self, product_id: int, price: float):
         conn = self.connect()
         
@@ -447,8 +438,7 @@ class Database:
         except Exception:
             conn.rollback()
         finally:
-            self.close()
-    
+            pass
     def get_price_history(self, product_id: int, limit: int = 30) -> List[Dict]:
         conn = self.connect()
         cursor = conn.cursor()
@@ -460,7 +450,7 @@ class Database:
             LIMIT ?
         ''', (product_id, limit))
         results = [dict(row) for row in cursor.fetchall()]
-        self.close()
+
         return results
     
     def load_mock_data(self):
@@ -471,7 +461,7 @@ class Database:
         count = cursor.fetchone()[0]
         if count > 0:
             conn.commit()
-            self.close()
+
             return
 
         mock_products = [
@@ -515,8 +505,7 @@ class Database:
             ''', (*p, '2024-01-01', '2024-01-15'))
         
         conn.commit()
-        self.close()
-    
+
     def register_user(self, user_id: str, phone: str, password: str = None, nickname: str = None) -> bool:
         conn = self.connect()
         
@@ -534,16 +523,14 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def get_user_by_phone(self, phone: str) -> Optional[Dict]:
         conn = self.connect()
         cursor = conn.cursor()
         
         cursor.execute('SELECT * FROM users WHERE phone = ?', (phone,))
         row = cursor.fetchone()
-        self.close()
-        
+
         return dict(row) if row else None
     
     def save_verification_code(self, phone: str, code: str, code_type: str = 'register') -> bool:
@@ -561,8 +548,7 @@ class Database:
             conn.rollback()
             return False
         finally:
-            self.close()
-    
+            pass
     def verify_code(self, phone: str, code: str, code_type: str = 'register') -> bool:
         conn = self.connect()
         
@@ -586,5 +572,4 @@ class Database:
         except Exception:
             conn.rollback()
             return False
-        finally:
-            self.close()
+        finally: pass

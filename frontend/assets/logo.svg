@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fdfbf7"/>
+      <stop offset="100%" style="stop-color:#f5f0e8"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c43a31"/>
+      <stop offset="100%" style="stop-color:#a03028"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b7355"/>
+      <stop offset="100%" style="stop-color:#6b5640"/>
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="190" fill="url(#bg)" stroke="#e0d5c8" stroke-width="1"/>
+  <!-- Main icon: stylized magnifying glass + check mark -->
+  <g transform="translate(200,185)">
+    <circle cx="0" cy="0" r="60" fill="none" stroke="url(#g1)" stroke-width="8"/>
+    <line x1="45" y1="45" x2="80" y2="80" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+    <!-- Check mark inside -->
+    <polyline points="-25,0 -10,18 30,-20" fill="none" stroke="url(#g2)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Title text: 择物集 -->
+  <text x="200" y="310" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC',serif" font-size="42" font-weight="700" fill="#333" text-anchor="middle" letter-spacing="8">择物集</text>
+  <!-- Subtitle: 择优而取 -->
+  <text x="200" y="345" font-family="'Noto Sans SC','Source Han Sans SC','PingFang SC',sans-serif" font-size="16" fill="#8b7355" text-anchor="middle" letter-spacing="4">择优而取</text>
+</svg>
